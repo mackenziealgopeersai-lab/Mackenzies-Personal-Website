@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CHANGE YOUR PAGE TITLE HERE -->
+    <title>Contact | [Your Name]</title>
+    <meta
+      name="description"
+      content="Contact information for [Your Name]."
+    />
+    <!-- Shared stylesheet across all 5 HTML pages -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===================================================================
+         HEADER & NAVIGATION
+         =================================================================== -->
+    <header class="site-header">
+      <div class="color-ribbon" aria-hidden="true">
+        <span class="ribbon-red"></span>
+        <span class="ribbon-blue"></span>
+        <span class="ribbon-green"></span>
+        <span class="ribbon-yellow"></span>
+      </div>
+
+      <div class="container header-inner">
+        <!-- CHANGE YOUR NAME HERE -->
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>[Your Name]</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="fun-facts.html" class="nav-link">Fun Facts</a>
+          <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+        </nav>
+
+        <a href="contact.html" class="header-cta">Get in Touch</a>
+
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation menu">Menu</summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="skills.html" class="nav-link">Skills</a>
+            <a href="fun-facts.html" class="nav-link">Fun Facts</a>
+            <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         MAIN CONTENT: CONTACT INFORMATION
+         =================================================================== -->
+    <main id="main-content" class="container">
+      <section class="section" aria-labelledby="contact-heading">
+        <div class="page-intro">
+          <span class="section-kicker kicker-blue">Connect</span>
+          <h1 id="contact-heading">Contact</h1>
+          <p>[Write a welcoming message inviting visitors to reach out to you.]</p>
+        </div>
+
+        <!-- ADD YOUR CONTACT DETAILS HERE -->
+        <div class="contact-grid">
+          <article class="contact-card accent-blue">
+            <span class="contact-label">Email</span>
+            <p class="contact-value">Email: [Your Email]</p>
+            <!-- Replace [Your Email] inside href="mailto:..." with your real email address -->
+            <a href="mailto:[Your Email]" class="btn btn-primary">Send an Email</a>
+          </article>
+
+          <article class="contact-card accent-green">
+            <span class="contact-label">GitHub</span>
+            <p class="contact-value">GitHub: [Your GitHub URL]</p>
+            <!-- Replace [Your GitHub URL] inside href="..." with your real GitHub profile link -->
+            <a href="[Your GitHub URL]" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+              Visit GitHub Profile
+            </a>
+          </article>
+        </div>
+
+        <div class="explore-strip">
+          <div>
+            <h2>Keep Exploring</h2>
+            <p>Visit other sections of this portfolio to learn more about my projects, skills, and interests.</p>
+          </div>
+          <div class="button-group" style="margin-top: 0">
+            <a href="projects.html" class="btn btn-red">View Projects</a>
+            <a href="skills.html" class="btn btn-secondary">View Skills</a>
+            <a href="fun-facts.html" class="btn btn-yellow">Fun Facts</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">[Your Name]</span>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="fun-facts.html">Fun Facts</a>
+          <a href="contact.html">Contact</a>
+          <a href="[Your GitHub URL]" target="_blank" rel="noopener noreferrer">GitHub: [Your GitHub URL]</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

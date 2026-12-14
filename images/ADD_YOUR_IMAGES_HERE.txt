@@ -1,0 +1,12 @@
+Add your own image and video files into this folder!
+
+Examples:
+- profile.jpg
+- featured-project.png
+- project-1.jpg
+- my-photo.jpg
+- my-video.mp4
+
+Then open the HTML files (index.html, projects.html, fun-facts.html)
+and replace the placeholder comments with:
+<img src="images/your-file-name.jpg" alt="Description of your image">

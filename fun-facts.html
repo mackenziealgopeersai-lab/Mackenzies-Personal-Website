@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CHANGE YOUR PAGE TITLE HERE -->
+    <title>Fun Facts | [Your Name]</title>
+    <meta
+      name="description"
+      content="Fun facts, hobbies, favorite things, and personal media gallery for [Your Name]."
+    />
+    <!-- Shared stylesheet across all 5 HTML pages -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===================================================================
+         HEADER & NAVIGATION
+         =================================================================== -->
+    <header class="site-header">
+      <div class="color-ribbon" aria-hidden="true">
+        <span class="ribbon-red"></span>
+        <span class="ribbon-blue"></span>
+        <span class="ribbon-green"></span>
+        <span class="ribbon-yellow"></span>
+      </div>
+
+      <div class="container header-inner">
+        <!-- CHANGE YOUR NAME HERE -->
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>[Your Name]</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="fun-facts.html" class="nav-link active" aria-current="page">Fun Facts</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <a href="contact.html" class="header-cta">Get in Touch</a>
+
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation menu">Menu</summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="skills.html" class="nav-link">Skills</a>
+            <a href="fun-facts.html" class="nav-link active" aria-current="page">Fun Facts</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         MAIN CONTENT: FUN & CREATIVE ABOUT ME PAGE
+         =================================================================== -->
+    <main id="main-content" class="container">
+      <!-- 1. THREE FUN FACTS -->
+      <section class="section" aria-labelledby="fun-facts-heading">
+        <div class="page-intro">
+          <span class="section-kicker kicker-red">Beyond the Portfolio</span>
+          <h1 id="fun-facts-heading">Fun Facts &amp; Creative Corner</h1>
+          <p>[Add a playful welcoming line introducing your personality and interests.]</p>
+        </div>
+
+        <div class="section-header">
+          <h2>Three Fun Facts About Me</h2>
+        </div>
+
+        <!-- ADD YOUR THREE FUN FACTS HERE -->
+        <div class="fun-facts-grid">
+          <article class="fun-card accent-red">
+            <span class="fun-card-number">Fact 01</span>
+            <p>[Write a fun fact about yourself]</p>
+          </article>
+
+          <article class="fun-card accent-blue">
+            <span class="fun-card-number">Fact 02</span>
+            <p>[Write a fun fact about yourself]</p>
+          </article>
+
+          <article class="fun-card accent-yellow">
+            <span class="fun-card-number">Fact 03</span>
+            <p>[Write a fun fact about yourself]</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. MY HOBBIES SECTION -->
+      <section class="section" aria-labelledby="hobbies-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-green">Free Time</span>
+            <h2 id="hobbies-heading">My Hobbies</h2>
+          </div>
+        </div>
+
+        <!-- ADD YOUR HOBBIES HERE -->
+        <div class="hobbies-box">
+          <p>[Your Hobbies]</p>
+        </div>
+      </section>
+
+      <!-- 3. MY FAVORITE THINGS SECTION -->
+      <section class="section" aria-labelledby="favorites-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-blue">Inspiration</span>
+            <h2 id="favorites-heading">My Favorite Things</h2>
+          </div>
+        </div>
+
+        <!-- ADD THREE THINGS YOU ENJOY HERE -->
+        <div class="favorites-grid">
+          <article class="favorite-card accent-red">
+            <span class="fun-card-number">01</span>
+            <p>[Something you enjoy]</p>
+          </article>
+
+          <article class="favorite-card accent-green">
+            <span class="fun-card-number">02</span>
+            <p>[Something you enjoy]</p>
+          </article>
+
+          <article class="favorite-card accent-yellow">
+            <span class="fun-card-number">03</span>
+            <p>[Something you enjoy]</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. MEDIA SECTION (Personal Image & Video Placeholders) -->
+      <section class="section" aria-labelledby="media-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-red">Gallery</span>
+            <h2 id="media-heading">Media Section</h2>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <!-- PERSONAL IMAGE PLACEHOLDER -->
+          <figure class="media-card" style="margin: 0">
+            <!-- INSERT YOUR IMAGE HERE:
+                 Step 1: Put your personal image file inside the "images/" folder (example: images/my-photo.jpg).
+                 Step 2: Delete the <div class="media-placeholder">...</div> block below.
+                 Step 3: Uncomment and use this HTML line:
+                 <img src="images/my-photo.jpg" alt="[Describe your personal photo here]">
+            -->
+            <div class="media-placeholder is-profile" role="img" aria-label="Placeholder for personal image">
+              <div class="media-shape" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="media-placeholder-label">[INSERT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">Replace with your photo in images/</span>
+            </div>
+            <figcaption>[Add a short caption for your personal photo here.]</figcaption>
+          </figure>
+
+          <!-- PERSONAL VIDEO PLACEHOLDER -->
+          <figure class="media-card" style="margin: 0">
+            <!-- INSERT YOUR VIDEO HERE:
+                 Step 1: Put your video file inside the "images/" or a "videos/" folder (example: images/my-video.mp4).
+                 Step 2: Delete the <div class="media-placeholder">...</div> block below.
+                 Step 3: Uncomment and use this HTML video tag:
+                 <video controls width="100%">
+                   <source src="images/my-video.mp4" type="video/mp4" />
+                   Your browser does not support the video tag.
+                 </video>
+            -->
+            <div class="media-placeholder is-video" role="img" aria-label="Placeholder for personal video">
+              <div class="media-shape" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="media-placeholder-label">[INSERT VIDEO HERE]</span>
+              <span class="media-placeholder-hint">Replace with a &lt;video&gt; element or clip</span>
+            </div>
+            <figcaption>[Add a short caption for your video here.]</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">[Your Name]</span>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="fun-facts.html">Fun Facts</a>
+          <a href="contact.html">Contact</a>
+          <a href="[Your GitHub URL]" target="_blank" rel="noopener noreferrer">GitHub: [Your GitHub URL]</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

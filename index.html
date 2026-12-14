@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CHANGE YOUR PAGE TITLE HERE -->
+    <title>Artistic Portfolio Website | [Your Name]</title>
+    <meta
+      name="description"
+      content="A colorful, artistic, and beginner-friendly multi-page personal portfolio website built with plain HTML and CSS."
+    />
+    <meta property="og:title" content="Artistic Portfolio Website" />
+    <meta
+      property="og:description"
+      content="A colorful, artistic, and beginner-friendly multi-page personal portfolio website built with plain HTML and CSS."
+    />
+    <meta property="og:type" content="website" />
+    <!-- All 5 HTML pages share the same style.css file -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===================================================================
+         HEADER & NAVIGATION (Repeat this header on all 5 pages)
+         =================================================================== -->
+    <header class="site-header">
+      <div class="color-ribbon" aria-hidden="true">
+        <span class="ribbon-red"></span>
+        <span class="ribbon-blue"></span>
+        <span class="ribbon-green"></span>
+        <span class="ribbon-yellow"></span>
+      </div>
+
+      <div class="container header-inner">
+        <!-- CHANGE YOUR NAME HERE -->
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>[Your Name]</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="fun-facts.html" class="nav-link">Fun Facts</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <a href="contact.html" class="header-cta">Get in Touch</a>
+
+        <!-- Mobile Menu (Pure HTML & CSS, no JavaScript needed) -->
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation menu">Menu</summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="skills.html" class="nav-link">Skills</a>
+            <a href="fun-facts.html" class="nav-link">Fun Facts</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         MAIN CONTENT (Option B: Project-first, minimal bio)
+         =================================================================== -->
+    <main id="main-content" class="container">
+      <!-- 1. FEATURED PROJECT BANNER -->
+      <section class="section" aria-labelledby="featured-heading">
+        <div class="page-intro">
+          <!-- CHANGE YOUR NAME HERE -->
+          <span class="section-kicker kicker-blue">Welcome to the portfolio of [Your Name]</span>
+          <h1 id="featured-heading">Featured Work &amp; Selected Projects</h1>
+          <p>[Add a short one-line welcome or portfolio tagline here.]</p>
+        </div>
+
+        <!-- ADD YOUR FEATURED PROJECT INFORMATION HERE -->
+        <article class="featured-banner">
+          <figure style="margin: 0">
+            <!-- INSERT YOUR IMAGE HERE:
+                 1. Save your project screenshot inside the "images/" folder.
+                 2. Replace the placeholder div below with:
+                    <img src="images/featured-project.jpg" alt="[Describe your featured project screenshot]">
+            -->
+            <div class="media-placeholder is-featured" role="img" aria-label="Placeholder for featured project image">
+              <div class="media-shape" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">Recommended file: images/featured-project.jpg</span>
+            </div>
+          </figure>
+
+          <div class="featured-content">
+            <span class="section-kicker kicker-red">Featured Project</span>
+            <h2>[Project Title]</h2>
+            <p>
+              [Write a short description of your featured project. Explain what it does, who it is for, and what makes it special.]
+            </p>
+            <p class="tech-line">
+              <strong>Technologies Used:</strong> [Technology 1] · [Technology 2] · [Technology 3]
+            </p>
+            <div class="button-group">
+              <!-- Replace # with your live app link and your GitHub code link -->
+              <a href="[Live App URL]" class="btn btn-primary" aria-label="View live app for featured project">
+                View Live App
+              </a>
+              <a href="[Code Repository URL]" class="btn btn-secondary" aria-label="View source code for featured project">
+                View Code
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. PROJECTS SECTION (10 Empty Project Cards) -->
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-green">Explore Work</span>
+            <h2 id="projects-heading">Projects</h2>
+          </div>
+          <a href="projects.html" class="text-link">Open Dedicated Projects Page</a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT CARD 1: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-red">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 1 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-1.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 2: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-blue">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 2 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-2.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 3: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-green">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 3 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-3.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 4: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-yellow">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 4 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-4.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 5: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-red">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 5 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-5.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 6: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-blue">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 6 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-6.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 7: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-green">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 7 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-7.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 8: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-yellow">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 8 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-8.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 9: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-red">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 9 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-9.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 10: ADD YOUR PROJECT INFORMATION HERE -->
+          <article class="project-card accent-blue">
+            <!-- INSERT YOUR IMAGE HERE -->
+            <div class="media-placeholder" role="img" aria-label="Placeholder for project 10 image">
+              <span class="media-placeholder-label">[INSERT PROJECT IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/project-10.jpg</span>
+            </div>
+            <div class="project-card-body">
+              <h3>[Project Title]</h3>
+              <p>[Short description of this project.]</p>
+              <p class="tech-line"><strong>Technologies:</strong> [Tech 1] · [Tech 2] · [Tech 3]</p>
+              <div class="button-group">
+                <a href="[Live App URL]" class="btn btn-primary">View Live App</a>
+                <a href="[Code URL]" class="btn btn-secondary">View Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. ABOUT / BIO SECTION (Placed after projects in Option B) -->
+      <section class="section" aria-labelledby="about-heading">
+        <div class="about-grid">
+          <figure style="margin: 0">
+            <!-- INSERT YOUR PROFILE IMAGE HERE:
+                 1. Save your photo in the "images/" folder (example: images/profile.jpg).
+                 2. Replace the placeholder div below with:
+                    <img src="images/profile.jpg" alt="[Portrait of Your Name]">
+            -->
+            <div class="media-placeholder is-profile" role="img" aria-label="Placeholder for personal profile image">
+              <div class="media-shape" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="media-placeholder-label">[INSERT PROFILE IMAGE HERE]</span>
+              <span class="media-placeholder-hint">images/profile.jpg</span>
+            </div>
+          </figure>
+
+          <div class="about-text">
+            <span class="section-kicker kicker-blue">About Me</span>
+            <!-- CHANGE YOUR NAME AND BIO HERE -->
+            <h2 id="about-heading">Hello, I'm [Your Name]</h2>
+            <p>
+              [Write a short introduction about yourself here. Share what inspires your work, what kind of projects you like building, and what visitors can explore on this website.]
+            </p>
+            <div class="button-group">
+              <a href="fun-facts.html" class="btn btn-yellow">Explore Fun Facts &amp; Hobbies</a>
+              <a href="contact.html" class="btn btn-secondary">Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SKILLS SECTION (Simple grid of 10 skill tags) -->
+      <section class="section" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-red">Capabilities</span>
+            <h2 id="skills-heading">Skills</h2>
+          </div>
+          <a href="skills.html" class="text-link">View Full Skills Page</a>
+        </div>
+
+        <!-- ADD YOUR 10 SKILLS HERE -->
+        <div class="skills-grid">
+          <div class="skill-item accent-red">
+            <span class="skill-number">01</span>
+            <span class="skill-name">[Skill 1]</span>
+          </div>
+          <div class="skill-item accent-blue">
+            <span class="skill-number">02</span>
+            <span class="skill-name">[Skill 2]</span>
+          </div>
+          <div class="skill-item accent-green">
+            <span class="skill-number">03</span>
+            <span class="skill-name">[Skill 3]</span>
+          </div>
+          <div class="skill-item accent-yellow">
+            <span class="skill-number">04</span>
+            <span class="skill-name">[Skill 4]</span>
+          </div>
+          <div class="skill-item accent-red">
+            <span class="skill-number">05</span>
+            <span class="skill-name">[Skill 5]</span>
+          </div>
+          <div class="skill-item accent-blue">
+            <span class="skill-number">06</span>
+            <span class="skill-name">[Skill 6]</span>
+          </div>
+          <div class="skill-item accent-green">
+            <span class="skill-number">07</span>
+            <span class="skill-name">[Skill 7]</span>
+          </div>
+          <div class="skill-item accent-yellow">
+            <span class="skill-number">08</span>
+            <span class="skill-name">[Skill 8]</span>
+          </div>
+          <div class="skill-item accent-red">
+            <span class="skill-number">09</span>
+            <span class="skill-name">[Skill 9]</span>
+          </div>
+          <div class="skill-item accent-blue">
+            <span class="skill-number">10</span>
+            <span class="skill-name">[Skill 10]</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER (Repeat this footer on all 5 pages)
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <!-- CHANGE YOUR NAME HERE -->
+        <span class="footer-brand">[Your Name]</span>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="fun-facts.html">Fun Facts</a>
+          <a href="contact.html">Contact</a>
+          <!-- ADD YOUR GITHUB URL HERE -->
+          <a href="[Your GitHub URL]" target="_blank" rel="noopener noreferrer">GitHub: [Your GitHub URL]</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1292 @@
+/* ==========================================================================
+   PERSONAL PORTFOLIO STYLESHEET (style.css)
+   Style: Colorful, Professional, Artistic & Explorative
+   Color Palette: Blended Red, Blue, Green, and Yellow on a warm gallery canvas
+   Font: Tw Cen MT (with geometric humanist fallbacks for all devices)
+   ========================================================================== */
+
+/* Optional webfont fallback so Tw Cen MT geometry renders consistently on devices
+   that do not have Tw Cen MT pre-installed. */
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap");
+
+/* --------------------------------------------------------------------------
+   1. DESIGN VARIABLES (Change colors or fonts here to update the whole site)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette: Red, Blue, Green, Yellow */
+  --color-red: #d62828;
+  --color-blue: #1d4ed8;
+  --color-green: #15803d;
+  --color-yellow: #eab308;
+
+  /* Soft Translucent Tints for Smooth Blending */
+  --tint-red: rgba(214, 40, 40, 0.08);
+  --tint-blue: rgba(29, 78, 216, 0.08);
+  --tint-green: rgba(21, 128, 61, 0.08);
+  --tint-yellow: rgba(234, 179, 8, 0.12);
+
+  /* Blended Gradients */
+  --gradient-spectrum: linear-gradient(
+    90deg,
+    #d62828 0%,
+    #eab308 35%,
+    #15803d 68%,
+    #1d4ed8 100%
+  );
+  --gradient-warm: linear-gradient(135deg, rgba(214, 40, 40, 0.09), rgba(234, 179, 8, 0.13));
+  --gradient-cool: linear-gradient(135deg, rgba(29, 78, 216, 0.09), rgba(21, 128, 61, 0.1));
+  --gradient-meadow: linear-gradient(135deg, rgba(21, 128, 61, 0.09), rgba(234, 179, 8, 0.12));
+  --gradient-sunset: linear-gradient(135deg, rgba(214, 40, 40, 0.08), rgba(29, 78, 216, 0.09));
+  --gradient-studio: linear-gradient(
+    135deg,
+    rgba(214, 40, 40, 0.06) 0%,
+    rgba(234, 179, 8, 0.09) 34%,
+    rgba(21, 128, 61, 0.06) 68%,
+    rgba(29, 78, 216, 0.08) 100%
+  );
+
+  /* Neutral Canvas & Text */
+  --color-canvas: #faf9f6;
+  --color-surface: rgba(255, 255, 255, 0.92);
+  --color-surface-solid: #ffffff;
+  --color-ink: #18181b;
+  --color-ink-muted: #4b4b53;
+  --color-border: rgba(24, 24, 27, 0.1);
+  --color-border-strong: rgba(24, 24, 27, 0.22);
+
+  /* Typography */
+  --font-main: "Tw Cen MT", "Twentieth Century", "Jost", "Century Gothic", sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-card: 0 4px 18px rgba(24, 24, 27, 0.05);
+  --shadow-hover: 0 14px 30px rgba(29, 78, 216, 0.1), 0 6px 14px rgba(21, 128, 61, 0.07);
+  --transition-fast: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE RESET & EXPLORATIVE CANVAS ATMOSPHERE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  /* Subtle painter-studio color washes blended softly across the page */
+  background-image:
+    radial-gradient(circle at 8% 6%, rgba(214, 40, 40, 0.09) 0%, transparent 36%),
+    radial-gradient(circle at 92% 10%, rgba(29, 78, 216, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 18% 55%, rgba(234, 179, 8, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(21, 128, 61, 0.09) 0%, transparent 40%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Clear keyboard focus ring for accessibility */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link for keyboard and screen-reader users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  background-color: var(--color-ink);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER & NAVIGATION (Shared across all 5 HTML pages)
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(254, 252, 232, 0.75) 50%,
+    rgba(239, 246, 255, 0.92) 100%
+  );
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+
+/* Smoothly blended 4-color spectrum ribbon at the top of every page */
+.color-ribbon {
+  display: block;
+  height: 6px;
+  width: 100%;
+  background: var(--gradient-spectrum);
+}
+
+.color-ribbon span {
+  display: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 74px;
+  padding: 12px 0;
+}
+
+/* Brand / Name */
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: conic-gradient(
+    from 45deg,
+    var(--color-red) 0deg 90deg,
+    var(--color-yellow) 90deg 180deg,
+    var(--color-green) 180deg 270deg,
+    var(--color-blue) 270deg 360deg
+  );
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.14);
+  flex-shrink: 0;
+}
+
+.brand-mark span {
+  display: none;
+}
+
+/* Desktop Navigation Links */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  padding: 6px 2px;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--gradient-spectrum);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-ink);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(0.65);
+}
+
+.nav-link.active {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--color-blue) 0%, #0f766e 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22);
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.header-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Pure CSS Mobile Navigation (Works without JavaScript) */
+.mobile-nav {
+  display: none;
+}
+
+.mobile-nav summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  background-color: var(--color-surface-solid);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 3px solid var(--color-blue);
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+  box-shadow: var(--shadow-hover);
+}
+
+.mobile-nav-panel .nav-link {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-nav-panel .nav-link::after {
+  display: none;
+}
+
+.mobile-nav-panel .nav-link.active {
+  color: var(--color-blue);
+}
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHY & SECTION STRUCTURE
+   -------------------------------------------------------------------------- */
+main {
+  padding: 36px 0 72px;
+}
+
+.section {
+  padding: 46px 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--color-border);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-red);
+  margin-bottom: 6px;
+}
+
+.kicker-blue {
+  color: var(--color-blue);
+}
+.kicker-green {
+  color: var(--color-green);
+}
+.kicker-red {
+  color: var(--color-red);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+  line-height: 1.18;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--color-ink-muted);
+  max-width: 68ch;
+}
+
+.text-link {
+  color: var(--color-blue);
+  font-weight: 700;
+  border-bottom: 2px solid rgba(29, 78, 216, 0.35);
+  padding-bottom: 2px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.text-link:hover {
+  color: var(--color-green);
+  border-bottom-color: var(--color-green);
+}
+
+/* Page Intro Header (used on subpages & top of Home) */
+.page-intro {
+  margin-bottom: 32px;
+}
+
+.page-intro p {
+  font-size: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS (High-contrast blended fills & crisp secondary actions)
+   -------------------------------------------------------------------------- */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-blue) 0%, #155e75 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.2);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.26);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-ink);
+  background: var(--gradient-studio);
+}
+
+.btn-red {
+  background: linear-gradient(135deg, var(--color-red) 0%, #c2410c 100%);
+  color: #ffffff;
+}
+
+.btn-red:hover {
+  filter: brightness(1.06);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, var(--color-green) 0%, #0f766e 100%);
+  color: #ffffff;
+}
+
+.btn-green:hover {
+  filter: brightness(1.06);
+}
+
+.btn-yellow {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: var(--color-ink);
+  border-color: rgba(24, 24, 27, 0.14);
+}
+
+.btn-yellow:hover {
+  filter: brightness(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   6. MEDIA PLACEHOLDERS (Blended painterly washes, easy for beginners to replace)
+   -------------------------------------------------------------------------- */
+.media-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  min-height: 220px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.2), transparent 55%),
+    radial-gradient(circle at 82% 80%, rgba(29, 78, 216, 0.16), transparent 55%),
+    var(--color-surface-solid);
+  border: 1.5px dashed rgba(24, 24, 27, 0.24);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.media-placeholder.is-featured {
+  min-height: 320px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(214, 40, 40, 0.16), transparent 50%),
+    radial-gradient(circle at 82% 24%, rgba(234, 179, 8, 0.2), transparent 50%),
+    radial-gradient(circle at 55% 86%, rgba(21, 128, 61, 0.16), transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(29, 78, 216, 0.18), transparent 52%),
+    #ffffff;
+  border-color: rgba(29, 78, 216, 0.35);
+}
+
+.media-placeholder.is-profile {
+  min-height: 280px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(234, 179, 8, 0.24), transparent 55%),
+    radial-gradient(circle at 80% 78%, rgba(214, 40, 40, 0.15), transparent 55%),
+    #ffffff;
+  border-color: rgba(234, 179, 8, 0.55);
+}
+
+.media-placeholder.is-video {
+  min-height: 280px;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(21, 128, 61, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 76%, rgba(29, 78, 216, 0.18), transparent 55%),
+    #ffffff;
+  border-color: rgba(21, 128, 61, 0.4);
+}
+
+.media-placeholder-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: 0.02em;
+}
+
+.media-placeholder-hint {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+/* Blended four-color emblem inside media placeholders */
+.media-shape {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--color-red) 0%,
+    var(--color-yellow) 35%,
+    var(--color-green) 68%,
+    var(--color-blue) 100%
+  );
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.12);
+}
+
+.media-shape span {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. FEATURED PROJECT BANNER
+   -------------------------------------------------------------------------- */
+.featured-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-studio), var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px 28px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.featured-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--gradient-spectrum);
+}
+
+.featured-content h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  margin-bottom: 12px;
+}
+
+.tech-line {
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  margin: 14px 0 4px;
+}
+
+.tech-line strong {
+  color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   8. PROJECTS GRID (10 Project Cards with Harmonized Dual-Color Blends)
+   -------------------------------------------------------------------------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-spectrum);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(29, 78, 216, 0.25);
+}
+
+/* Blended dual-tone atmospheres across project cards */
+.project-card.accent-red {
+  background: var(--gradient-warm), var(--color-surface-solid);
+}
+.project-card.accent-red::before {
+  background: linear-gradient(90deg, var(--color-red), var(--color-yellow));
+}
+.project-card.accent-red .media-placeholder {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(214, 40, 40, 0.16), transparent 58%),
+    radial-gradient(circle at 85% 80%, rgba(234, 179, 8, 0.2), transparent 58%),
+    #ffffff;
+}
+
+.project-card.accent-blue {
+  background: var(--gradient-cool), var(--color-surface-solid);
+}
+.project-card.accent-blue::before {
+  background: linear-gradient(90deg, var(--color-blue), var(--color-green));
+}
+.project-card.accent-blue .media-placeholder {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(29, 78, 216, 0.16), transparent 58%),
+    radial-gradient(circle at 85% 80%, rgba(21, 128, 61, 0.16), transparent 58%),
+    #ffffff;
+}
+
+.project-card.accent-green {
+  background: var(--gradient-meadow), var(--color-surface-solid);
+}
+.project-card.accent-green::before {
+  background: linear-gradient(90deg, var(--color-green), var(--color-yellow));
+}
+.project-card.accent-green .media-placeholder {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(21, 128, 61, 0.16), transparent 58%),
+    radial-gradient(circle at 85% 80%, rgba(234, 179, 8, 0.2), transparent 58%),
+    #ffffff;
+}
+
+.project-card.accent-yellow {
+  background: var(--gradient-sunset), var(--color-surface-solid);
+}
+.project-card.accent-yellow::before {
+  background: linear-gradient(90deg, var(--color-yellow), var(--color-blue));
+}
+.project-card.accent-yellow .media-placeholder {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(234, 179, 8, 0.22), transparent 58%),
+    radial-gradient(circle at 85% 80%, rgba(29, 78, 216, 0.15), transparent 58%),
+    #ffffff;
+}
+
+.project-card .media-placeholder {
+  min-height: 170px;
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-card-body h3 {
+  margin-bottom: 8px;
+}
+
+.project-card-body p {
+  font-size: 0.96rem;
+}
+
+.project-card-body .tech-line {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.9rem;
+}
+
+.project-card .button-group {
+  margin-top: 14px;
+}
+
+.project-card .btn {
+  flex: 1;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. ABOUT / BIO SECTION (Placed after projects on Home)
+   -------------------------------------------------------------------------- */
+.about-grid {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 36px;
+  align-items: center;
+  background: linear-gradient(
+      125deg,
+      rgba(234, 179, 8, 0.11) 0%,
+      rgba(214, 40, 40, 0.06) 45%,
+      rgba(29, 78, 216, 0.08) 100%
+    ),
+    var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.about-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-yellow), var(--color-red), var(--color-blue));
+}
+
+.about-text h2 {
+  margin-bottom: 14px;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. SKILLS GRID (10 Skill Tags with Blended Gradient Accents)
+   -------------------------------------------------------------------------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skill-item {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 20px 16px 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.skill-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-spectrum);
+}
+
+.skill-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.skill-item.accent-red {
+  background: var(--gradient-warm), var(--color-surface-solid);
+}
+.skill-item.accent-red::before {
+  background: linear-gradient(90deg, var(--color-red), var(--color-yellow));
+}
+
+.skill-item.accent-blue {
+  background: var(--gradient-cool), var(--color-surface-solid);
+}
+.skill-item.accent-blue::before {
+  background: linear-gradient(90deg, var(--color-blue), var(--color-green));
+}
+
+.skill-item.accent-green {
+  background: var(--gradient-meadow), var(--color-surface-solid);
+}
+.skill-item.accent-green::before {
+  background: linear-gradient(90deg, var(--color-green), var(--color-yellow));
+}
+
+.skill-item.accent-yellow {
+  background: var(--gradient-sunset), var(--color-surface-solid);
+}
+.skill-item.accent-yellow::before {
+  background: linear-gradient(90deg, var(--color-yellow), var(--color-blue));
+}
+
+.skill-number {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.skill-note {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+/* Detailed 2-column layout for the dedicated Skills page */
+.skills-grid-detailed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   11. FUN FACTS, HOBBIES, FAVORITES & MEDIA PAGE
+   -------------------------------------------------------------------------- */
+.fun-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.fun-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 26px 24px 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fun-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+}
+
+.fun-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.fun-card.accent-red {
+  background: linear-gradient(145deg, rgba(214, 40, 40, 0.1) 0%, rgba(234, 179, 8, 0.12) 100%), #ffffff;
+}
+.fun-card.accent-red::before {
+  background: linear-gradient(90deg, var(--color-red), var(--color-yellow));
+}
+
+.fun-card.accent-blue {
+  background: linear-gradient(145deg, rgba(29, 78, 216, 0.1) 0%, rgba(21, 128, 61, 0.1) 100%), #ffffff;
+}
+.fun-card.accent-blue::before {
+  background: linear-gradient(90deg, var(--color-blue), var(--color-green));
+}
+
+.fun-card.accent-yellow {
+  background: linear-gradient(145deg, rgba(234, 179, 8, 0.14) 0%, rgba(21, 128, 61, 0.1) 100%), #ffffff;
+}
+.fun-card.accent-yellow::before {
+  background: linear-gradient(90deg, var(--color-yellow), var(--color-green));
+}
+
+.fun-card.accent-green {
+  background: linear-gradient(145deg, rgba(21, 128, 61, 0.1) 0%, rgba(29, 78, 216, 0.1) 100%), #ffffff;
+}
+.fun-card.accent-green::before {
+  background: linear-gradient(90deg, var(--color-green), var(--color-blue));
+}
+
+.fun-card-number {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fun-card p {
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.hobbies-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-meadow), var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.hobbies-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-green), var(--color-yellow), var(--color-blue));
+}
+
+.hobbies-box p {
+  font-size: 1.08rem;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.favorite-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px 22px 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.favorite-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.favorite-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.favorite-card.accent-red {
+  background: var(--gradient-warm), var(--color-surface-solid);
+}
+.favorite-card.accent-red::before {
+  background: linear-gradient(90deg, var(--color-red), var(--color-yellow));
+}
+
+.favorite-card.accent-green {
+  background: var(--gradient-cool), var(--color-surface-solid);
+}
+.favorite-card.accent-green::before {
+  background: linear-gradient(90deg, var(--color-green), var(--color-blue));
+}
+
+.favorite-card.accent-yellow {
+  background: var(--gradient-meadow), var(--color-surface-solid);
+}
+.favorite-card.accent-yellow::before {
+  background: linear-gradient(90deg, var(--color-yellow), var(--color-red));
+}
+
+.favorite-card p {
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.media-card {
+  background: var(--gradient-studio), var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.media-card figcaption {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   12. CONTACT PAGE
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+}
+
+.contact-card.accent-blue {
+  background: var(--gradient-cool), var(--color-surface-solid);
+}
+.contact-card.accent-blue::before {
+  background: linear-gradient(90deg, var(--color-blue), var(--color-green));
+}
+
+.contact-card.accent-green {
+  background: var(--gradient-meadow), var(--color-surface-solid);
+}
+.contact-card.accent-green::before {
+  background: linear-gradient(90deg, var(--color-green), var(--color-yellow));
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  margin-bottom: 8px;
+}
+
+.contact-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  word-break: break-word;
+  margin-bottom: 18px;
+}
+
+.explore-strip {
+  position: relative;
+  overflow: hidden;
+  margin-top: 40px;
+  background: var(--gradient-studio), var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.explore-strip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--gradient-spectrum);
+}
+
+.explore-strip p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   13. FOOTER (Shared across all 5 HTML pages)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: linear-gradient(
+    90deg,
+    rgba(253, 242, 242, 0.7) 0%,
+    rgba(254, 252, 232, 0.7) 35%,
+    rgba(240, 253, 244, 0.7) 68%,
+    rgba(239, 246, 255, 0.75) 100%
+  );
+  border-top: 1px solid var(--color-border);
+  padding: 36px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--color-ink-muted);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   14. RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .featured-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fun-facts-grid,
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+
+  .skills-grid-detailed,
+  .media-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  main {
+    padding: 24px 0 48px;
+  }
+
+  .section {
+    padding: 32px 0;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-banner,
+  .about-grid,
+  .hobbies-box,
+  .contact-card,
+  .explore-strip {
+    padding: 24px 20px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
